@@ -1,45 +1,56 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { personal } from "@/data/personal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const AboutSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.2 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".about-label",
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1, x: 0, duration: 0.6,
+          scrollTrigger: { trigger: ".about-label", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".about-heading",
+        { opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" },
+        {
+          opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)", duration: 1,
+          scrollTrigger: { trigger: ".about-heading", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".about-paragraph",
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1, y: 0, duration: 0.8, stagger: 0.2,
+          scrollTrigger: { trigger: ".about-paragraph", start: "top 85%" },
+        }
+      );
+    }, ref);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="about" className="py-32">
-      <div
-        ref={ref}
-        className={`max-w-3xl mx-auto px-6 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
+    <section id="about" ref={ref} className="py-32">
+      <div className="max-w-3xl mx-auto px-6">
+        <p className="about-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
           About
         </p>
-        <h2 className="text-3xl md:text-4xl font-light tracking-tighter mb-8">
+        <h2 className="about-heading text-3xl md:text-4xl font-light tracking-tighter mb-8">
           Engineering AI-first businesses.
         </h2>
         <div className="space-y-6 text-muted-foreground font-light leading-relaxed">
-          <p>
-            I build AI agents, automation systems, and SaaS products that replace
-            manual work with intelligent workflows. My focus is on creating systems
-            that scale — not just tools that demo well.
-          </p>
-          <p>
-            From AI calling agents that handle sales conversations to chat systems
-            that qualify leads 24/7, I design solutions that let businesses operate
-            at a level they couldn't reach with human effort alone.
-          </p>
-          <p>
-            My approach is simple: understand the bottleneck, build the agent,
-            deploy the system, measure the impact.
-          </p>
+          {personal.about.map((p, i) => (
+            <p key={i} className="about-paragraph">{p}</p>
+          ))}
         </div>
       </div>
     </section>
