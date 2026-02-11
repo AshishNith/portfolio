@@ -1,67 +1,76 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects } from "@/data/projects";
 
-const projects = [
-  {
-    title: "AI Calling Agent for Service Businesses",
-    description: "Automated outbound and inbound voice agent handling 500+ calls/day with 40% conversion rate.",
-  },
-  {
-    title: "Lead Generation AI Agent",
-    description: "LinkedIn + Email automation system generating qualified leads on autopilot for B2B companies.",
-  },
-  {
-    title: "Clinic Automation System",
-    description: "End-to-end patient booking, follow-up, and CRM automation for healthcare providers.",
-  },
-  {
-    title: "AI-Powered Customer Support",
-    description: "WhatsApp + web chat agent reducing support tickets by 70% for an e-commerce brand.",
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 const WorkSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".work-label",
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1, x: 0, duration: 0.6,
+          scrollTrigger: { trigger: ".work-label", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".work-heading",
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, duration: 0.8,
+          scrollTrigger: { trigger: ".work-heading", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".work-item",
+        { opacity: 0, x: -20 },
+        {
+          opacity: 1, x: 0, duration: 0.6, stagger: 0.12,
+          scrollTrigger: { trigger: ".work-item", start: "top 85%" },
+        }
+      );
+    }, ref);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="work" className="py-32">
-      <div
-        ref={ref}
-        className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
+    <section id="work" ref={ref} className="py-32">
+      <div className="max-w-6xl mx-auto px-6">
+        <p className="work-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
           Selected Work
         </p>
-        <h2 className="text-3xl md:text-4xl font-light tracking-tighter mb-16">
+        <h2 className="work-heading text-3xl md:text-4xl font-light tracking-tighter mb-16">
           Projects
         </h2>
         <div className="divide-y divide-border">
           {projects.map((project) => (
-            <a
-              key={project.title}
-              href="#"
-              className="group flex items-start md:items-center justify-between py-8 hover:px-4 transition-all duration-300"
+            <Link
+              key={project.id}
+              to={`/projects/${project.id}`}
+              className="work-item group flex items-start md:items-center justify-between py-8 hover:px-4 transition-all duration-300"
             >
               <div className="flex-1">
-                <h3 className="text-lg font-medium tracking-tight mb-1 group-hover:text-foreground transition-colors">
-                  {project.title}
-                </h3>
+                <div className="flex items-center gap-3 mb-1">
+                  <h3 className="text-lg font-medium tracking-tight group-hover:text-foreground transition-colors">
+                    {project.title}
+                  </h3>
+                  <span className="text-[10px] tracking-wider uppercase text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
+                    {project.category}
+                  </span>
+                </div>
                 <p className="text-sm text-muted-foreground font-light">
-                  {project.description}
+                  {project.shortDescription}
                 </p>
               </div>
               <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all duration-200 mt-1 md:mt-0 ml-4 flex-shrink-0" />
-            </a>
+            </Link>
           ))}
         </div>
       </div>

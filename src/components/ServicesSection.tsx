@@ -1,63 +1,74 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { services } from "@/data/services";
+import { ArrowRight } from "lucide-react";
 
-const services = [
-  {
-    title: "AI Calling Agents",
-    description: "Automated voice agents for sales, support, and follow-ups that handle conversations naturally.",
-  },
-  {
-    title: "AI Chat & WhatsApp Agents",
-    description: "Lead qualification, customer support, and booking automation across messaging platforms.",
-  },
-  {
-    title: "Business Automation",
-    description: "CRM integrations, lead pipelines, and workflow automation that eliminate repetitive tasks.",
-  },
-  {
-    title: "Startup & MVP Development",
-    description: "From idea to launch using modern AI stacks. Fast iteration, production-ready systems.",
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 const ServicesSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".services-label",
+        { opacity: 0, x: -30 },
+        {
+          opacity: 1, x: 0, duration: 0.6,
+          scrollTrigger: { trigger: ".services-label", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".services-heading",
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, duration: 0.8,
+          scrollTrigger: { trigger: ".services-heading", start: "top 85%" },
+        }
+      );
+      gsap.fromTo(
+        ".service-card",
+        { opacity: 0, y: 40, scale: 0.98 },
+        {
+          opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.15,
+          scrollTrigger: { trigger: ".service-card", start: "top 85%" },
+        }
+      );
+    }, ref);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="services" className="py-32 bg-secondary/50">
-      <div
-        ref={ref}
-        className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
+    <section id="services" ref={ref} className="py-32 bg-secondary/50">
+      <div className="max-w-6xl mx-auto px-6">
+        <p className="services-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
           What I Do
         </p>
-        <h2 className="text-3xl md:text-4xl font-light tracking-tighter mb-16">
+        <h2 className="services-heading text-3xl md:text-4xl font-light tracking-tighter mb-16">
           Core Offerings
         </h2>
         <div className="grid md:grid-cols-2 gap-px bg-border">
-          {services.map((service, i) => (
-            <div
-              key={service.title}
-              className="bg-background p-8 md:p-10 group hover:bg-accent/50 transition-colors duration-300"
-              style={{ transitionDelay: `${i * 100}ms` }}
+          {services.map((service) => (
+            <Link
+              key={service.id}
+              to={`/services/${service.id}`}
+              className="service-card bg-background p-8 md:p-10 group hover:bg-accent/50 transition-all duration-300 flex flex-col justify-between"
             >
-              <h3 className="text-lg font-medium tracking-tight mb-3">
-                {service.title}
-              </h3>
-              <p className="text-sm text-muted-foreground font-light leading-relaxed">
-                {service.description}
-              </p>
-            </div>
+              <div>
+                <h3 className="text-lg font-medium tracking-tight mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-muted-foreground font-light leading-relaxed mb-4">
+                  {service.shortDescription}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-200">
+                <span>Learn more</span>
+                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform duration-200" />
+              </div>
+            </Link>
           ))}
         </div>
       </div>
