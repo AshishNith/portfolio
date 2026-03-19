@@ -1,9 +1,9 @@
 export const personal = {
   name: "Ashish Ranjan",
-  title: "AI Agent Developer & Founder",
+  title: "Founder & AI Builder",
   tagline: "I build AI systems that work while you sleep.",
   description:
-    "AI Agent Developer & Founder building automation-first businesses.",
+    "Founder building automation-first businesses powered by AI agents.",
   email: "hello@ashishranjan.dev",
   location: "India",
   social: {
@@ -18,6 +18,6 @@ export const personal = {
   ],
   stats: [
     { value: "50+", label: "AI Agents Built" },
-    { value: "100+", label: "Projects Delivered" },
+    { value: "100+", label: "Projects Shipped" },
   ],
 };

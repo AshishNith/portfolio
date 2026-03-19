@@ -11,26 +11,26 @@ const AboutSection = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".about-label",
-        { opacity: 0, x: -30 },
+        ".about-num",
+        { opacity: 0, x: -40 },
         {
-          opacity: 1, x: 0, duration: 0.6,
-          scrollTrigger: { trigger: ".about-label", start: "top 85%" },
+          opacity: 1, x: 0, duration: 0.8,
+          scrollTrigger: { trigger: ".about-num", start: "top 85%" },
         }
       );
       gsap.fromTo(
         ".about-heading",
-        { opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" },
+        { opacity: 0, clipPath: "inset(0 100% 0 0)" },
         {
-          opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)", duration: 1,
+          opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.2,
           scrollTrigger: { trigger: ".about-heading", start: "top 85%" },
         }
       );
       gsap.fromTo(
         ".about-paragraph",
-        { opacity: 0, y: 30 },
+        { opacity: 0, x: 30 },
         {
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.2,
+          opacity: 1, x: 0, duration: 0.7, stagger: 0.15,
           scrollTrigger: { trigger: ".about-paragraph", start: "top 85%" },
         }
       );
@@ -39,18 +39,35 @@ const AboutSection = () => {
   }, []);
 
   return (
-    <section id="about" ref={ref} className="py-32">
-      <div className="max-w-3xl mx-auto px-6">
-        <p className="about-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
-          About
-        </p>
-        <h2 className="about-heading text-3xl md:text-4xl font-light tracking-tighter mb-8">
-          Engineering AI-first businesses.
-        </h2>
-        <div className="space-y-6 text-muted-foreground font-light leading-relaxed">
-          {personal.about.map((p, i) => (
-            <p key={i} className="about-paragraph">{p}</p>
-          ))}
+    <section id="about" ref={ref} className="py-28 lg:py-36">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          {/* Left — large heading */}
+          <div className="lg:col-span-2">
+            <span className="about-num block text-7xl lg:text-8xl font-bold text-muted-foreground/20 tracking-tighter mb-4 select-none">
+              01
+            </span>
+            <h2 className="about-heading text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
+              Engineering
+              <br />
+              <span className="font-medium">AI-first</span> businesses.
+            </h2>
+          </div>
+
+          {/* Right — body text */}
+          <div className="lg:col-span-3 space-y-5 text-muted-foreground leading-relaxed">
+            {personal.about.map((p, i) => (
+              <p key={i} className="about-paragraph text-[15px]">
+                {p}
+              </p>
+            ))}
+            <div className="about-paragraph pt-4 flex items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <span className="text-sm font-medium text-foreground">
+                Currently available for projects
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

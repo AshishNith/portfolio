@@ -9,6 +9,16 @@ export interface Project {
   techStack: string[];
   category: string;
   metrics?: { label: string; value: string }[];
+  images?: {
+    hero: string;
+    gallery?: string[];
+  };
+  client?: {
+    name: string;
+    industry: string;
+    testimonial?: string;
+  };
+  keyFeatures?: string[];
 }
 
 export const projects: Project[] = [
@@ -36,6 +46,25 @@ export const projects: Project[] = [
       { label: "Conversion", value: "40%" },
       { label: "ROI", value: "3x" },
     ],
+    images: {
+      hero: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=500&fit=crop",
+      gallery: [
+        "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=600&h=400&fit=crop",
+        "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&h=400&fit=crop",
+      ],
+    },
+    client: {
+      name: "ServicePro Solutions",
+      industry: "Home Services",
+      testimonial:
+        "This AI agent transformed our business. We went from missing half our calls to capturing every single lead. The ROI was instant.",
+    },
+    keyFeatures: [
+      "Natural conversation flow with contextual understanding",
+      "Real-time CRM integration and appointment booking",
+      "Intelligent escalation to human agents when needed",
+      "Multi-language support for diverse customer base",
+    ],
   },
   {
     id: "lead-generation-agent",
@@ -60,6 +89,25 @@ export const projects: Project[] = [
       { label: "Leads/Month", value: "300+" },
       { label: "Open Rate", value: "45%" },
       { label: "Time Saved", value: "20h/wk" },
+    ],
+    images: {
+      hero: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop",
+      gallery: [
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+        "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop",
+      ],
+    },
+    client: {
+      name: "TechGrowth Partners",
+      industry: "B2B SaaS",
+      testimonial:
+        "Our pipeline increased 3x in the first quarter. The personalization is so good, prospects think each message was written by hand.",
+    },
+    keyFeatures: [
+      "AI-powered prospect research and enrichment",
+      "Hyper-personalized message generation at scale",
+      "Multi-touch sequences across LinkedIn and email",
+      "Engagement tracking and intelligent follow-up timing",
     ],
   },
   {
@@ -93,6 +141,25 @@ export const projects: Project[] = [
       { label: "Hours Saved", value: "30/wk" },
       { label: "Patients", value: "2000+" },
     ],
+    images: {
+      hero: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=500&fit=crop",
+      gallery: [
+        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+        "https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600&h=400&fit=crop",
+      ],
+    },
+    client: {
+      name: "WellCare Clinics",
+      industry: "Healthcare",
+      testimonial:
+        "Our staff can finally focus on patient care instead of answering phones. No-shows dropped dramatically, and our patients love the automated reminders.",
+    },
+    keyFeatures: [
+      "Smart scheduling with conflict detection",
+      "Automated WhatsApp/SMS appointment reminders",
+      "Intelligent patient follow-up workflows",
+      "Unified dashboard for patient history and communications",
+    ],
   },
   {
     id: "ai-customer-support",
@@ -124,6 +191,25 @@ export const projects: Project[] = [
       { label: "Tickets ↓", value: "70%" },
       { label: "Response", value: "<30s" },
       { label: "Savings", value: "$15K/mo" },
+    ],
+    images: {
+      hero: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
+      gallery: [
+        "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=400&fit=crop",
+        "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
+      ],
+    },
+    client: {
+      name: "StyleHub Commerce",
+      industry: "E-commerce",
+      testimonial:
+        "Our customers get instant answers 24/7, and our support team can focus on complex issues. Customer satisfaction went up, costs went down.",
+    },
+    keyFeatures: [
+      "Real-time order tracking and status updates",
+      "Product recommendations based on customer history",
+      "RAG-powered knowledge base for accurate responses",
+      "Seamless handoff to human agents when needed",
     ],
   },
 ];

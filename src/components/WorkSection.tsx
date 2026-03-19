@@ -43,12 +43,23 @@ const WorkSection = () => {
   return (
     <section id="work" ref={ref} className="py-32">
       <div className="max-w-6xl mx-auto px-6">
-        <p className="work-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
+        {/* <p className="work-label text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
           Selected Work
         </p>
         <h2 className="work-heading text-3xl md:text-4xl font-light tracking-tighter mb-16">
           Projects
-        </h2>
+        </h2> */}
+        <div className="flex items-end justify-between mb-16">
+          <div>
+            <span className="text-7xl lg:text-8xl font-bold text-muted-foreground/20 tracking-tighter select-none">
+              03
+            </span>
+            <h2 className="services-heading text-3xl md:text-4xl font-bold tracking-tighter -mt-2">
+              Selected Work
+            </h2>
+          </div>
+        </div>
+
         <div className="divide-y divide-border">
           {projects.map((project) => (
             <Link
