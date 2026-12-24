@@ -1,29 +1,31 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ServicesSection from "@/components/ServicesSection";
-import WorkSection from "@/components/WorkSection";
-import TechSection from "@/components/TechSection";
-import BeyondSection from "@/components/BeyondSection";
-import ClientsSection from "@/components/ClientsSection";
-import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import SandCanvas from "@/components/SandCanvas";
+import Call from "@/sections/Call";
+import Clients from "@/sections/Clients";
+import Closing from "@/sections/Closing";
+import Company from "@/sections/Company";
+import Hero from "@/sections/Hero";
+import Journey from "@/sections/Journey";
+import OffDuty from "@/sections/OffDuty";
+import Work from "@/sections/Work";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <ServicesSection />
-      <WorkSection />
-      <TechSection />
-      <BeyondSection />
-      <ClientsSection />
-      <CTASection />
-      <Footer />
-    </div>
-  );
-};
+const Index = () => (
+  <div className="relative">
+    <SandCanvas />
+    <Navbar />
+    <main>
+      <Hero />
+      <Journey />
+      <Company />
+      <Call />
+      <Work />
+      <Clients />
+      <OffDuty />
+      <Closing />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

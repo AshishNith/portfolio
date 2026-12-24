@@ -25,10 +25,10 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={() => setDark(!dark)}
-      className="p-2 rounded-md transition-colors duration-200 hover:bg-accent"
-      aria-label="Toggle theme"
+      className="grid h-11 w-11 place-items-center rounded-[3px] transition-colors duration-200 hover:bg-accent hover:text-accent-foreground"
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
     </button>
   );
 };

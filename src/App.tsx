@@ -1,41 +1,32 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { SmoothScroll } from "@/lib/motion";
 import Index from "./pages/Index";
-import ProjectDetail from "./pages/ProjectDetail";
-import ServiceDetail from "./pages/ServiceDetail";
-import Contact from "./pages/Contact";
-import Business from "./pages/Business";
-import Beyond from "./pages/Beyond";
-import BeyondDetail from "./pages/BeyondDetail";
-import NotFound from "./pages/NotFound";
-import Chatbot from "./components/Chatbot";
 
-const queryClient = new QueryClient();
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Business = lazy(() => import("./pages/Business"));
+const Beyond = lazy(() => import("./pages/Beyond"));
+const BeyondDetail = lazy(() => import("./pages/BeyondDetail"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/projects/:id" element={<ProjectDetail />} />
-          <Route path="/services/:id" element={<ServiceDetail />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/business" element={<Business />} />
-          <Route path="/beyond" element={<Beyond />} />
-          <Route path="/beyond/:id" element={<BeyondDetail />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Chatbot />
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <SmoothScroll />
+    <Suspense fallback={<div className="min-h-svh" />}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/services/:id" element={<ServiceDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/business" element={<Business />} />
+        <Route path="/beyond" element={<Beyond />} />
+        <Route path="/beyond/:id" element={<BeyondDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
 );
 
 export default App;

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "@fontsource-variable/mona-sans/wdth.css";
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 6%;
+    --background: 100 6% 90%;
+    --foreground: 210 9% 9%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 6%;
+    --card: 100 8% 94%;
+    --card-foreground: 210 9% 9%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6%;
+    --popover: 100 8% 94%;
+    --popover-foreground: 210 9% 9%;
 
-    --primary: 0 0% 6%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 210 9% 9%;
+    --primary-foreground: 100 8% 94%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 6%;
+    --secondary: 100 5% 85%;
+    --secondary-foreground: 210 9% 9%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 100 5% 85%;
+    --muted-foreground: 205 6% 32%;
 
-    --accent: 0 0% 93%;
-    --accent-foreground: 0 0% 6%;
+    --accent: 44 91% 62%;
+    --accent-foreground: 210 9% 9%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 6%;
+    --border: 100 4% 76%;
+    --input: 100 4% 55%;
+    --ring: 210 9% 9%;
 
-    --radius: 0.5rem;
+    --radius: 0.1875rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -47,33 +47,33 @@
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 96%;
+    --background: 210 9% 7%;
+    --foreground: 44 14% 92%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 96%;
+    --card: 210 8% 11%;
+    --card-foreground: 44 14% 92%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 210 8% 11%;
+    --popover-foreground: 44 14% 92%;
 
-    --primary: 0 0% 96%;
-    --primary-foreground: 0 0% 6%;
+    --primary: 44 14% 92%;
+    --primary-foreground: 210 9% 7%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary: 210 7% 14%;
+    --secondary-foreground: 44 14% 92%;
 
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 64%;
+    --muted: 210 7% 14%;
+    --muted-foreground: 60 3% 66%;
 
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 96%;
+    --accent: 44 91% 62%;
+    --accent-foreground: 210 9% 9%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 12%;
-    --input: 0 0% 12%;
-    --ring: 0 0% 83.9%;
+    --border: 210 6% 20%;
+    --input: 210 5% 38%;
+    --ring: 44 91% 62%;
 
     --sidebar-background: 0 0% 6%;
     --sidebar-foreground: 0 0% 96%;
@@ -92,57 +92,171 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.6s ease, color 0.6s ease;
   }
 }
 
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.8s ease-out forwards;
-    opacity: 0;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1520px] px-5 md:px-10;
   }
 
-  .animate-fade-up-delay-1 {
-    animation: fadeUp 0.8s ease-out 0.15s forwards;
-    opacity: 0;
+  .display {
+    @apply text-[clamp(2.2rem,5.5vw,5.75rem)] leading-[1.02] tracking-[-0.045em];
+    font-stretch: 122%;
+    font-weight: 540;
   }
 
-  .animate-fade-up-delay-2 {
-    animation: fadeUp 0.8s ease-out 0.3s forwards;
-    opacity: 0;
+  .lede {
+    @apply text-[clamp(1.0625rem,1.3vw,1.3rem)] leading-[1.5];
   }
 
-  .animate-fade-up-delay-3 {
-    animation: fadeUp 0.8s ease-out 0.45s forwards;
-    opacity: 0;
+  .title {
+    @apply text-[clamp(1.5rem,2.7vw,2.75rem)] leading-[1.1] tracking-[-0.035em];
+    font-stretch: 116%;
+    font-weight: 540;
   }
 
-  .link-underline {
-    @apply relative;
+  /* Gold rises through the button like sand filling a glass. */
+  .btn {
+    @apply relative isolate inline-flex min-h-12 items-center justify-center overflow-hidden rounded-[3px] bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors duration-300;
   }
 
-  .link-underline::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-px bg-foreground origin-bottom-right scale-x-0 transition-transform duration-300;
+  .btn-quiet {
+    @apply bg-transparent text-foreground shadow-[inset_0_0_0_1.5px_hsl(var(--foreground))];
   }
 
-  .link-underline:hover::after {
-    @apply origin-bottom-left scale-x-100;
+  .btn::before {
+    content: "";
+    @apply absolute inset-0 -z-10 bg-accent;
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    @apply text-accent-foreground;
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  /* A row whose name widens, and whose gold edge rises, under the pointer. */
+  .row-link .row-name {
+    @apply text-[clamp(1.6rem,3.5vw,3.6rem)] leading-[1.08] tracking-[-0.04em];
+    font-stretch: 96%;
+    font-weight: 520;
+    transition: font-stretch 0.55s cubic-bezier(0.22, 1, 0.36, 1), translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row-link:hover .row-name,
+  .row-link:focus-visible .row-name {
+    font-stretch: 125%;
+    translate: 0.45em 0;
+  }
+
+  .row-link::before {
+    content: "";
+    @apply absolute inset-y-0 left-0 w-1.5 origin-bottom scale-y-0 bg-accent;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row-link:hover::before,
+  .row-link:focus-visible::before {
+    transform: none;
+  }
+
+  .sweep {
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1.5px no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sweep:hover,
+  .sweep:focus-visible,
+  a:hover > .sweep {
+    background-position: 0 100%;
+    background-size: 100% 1.5px;
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Text that swaps as a pinned scene moves on: words rise in, then leave upward. */
+.words-w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding: 0.06em 0 0.2em;
+  margin: -0.06em 0 -0.2em;
+}
+
+.words-w > span {
+  display: inline-block;
+  transform: translateY(120%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(0.12s + var(--i) * 0.022s);
+}
+
+[data-step="on"] .words-w > span {
+  transform: none;
+}
+
+[data-step="after"] .words-w > span {
+  transform: translateY(-120%);
+  transition-duration: 0.45s;
+  transition-delay: 0s;
+}
+
+.step-fade {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+[data-step="on"] .step-fade {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.35s;
+}
+
+/* Room for descenders inside the line masks. Outside @layer because SplitText
+   adds this class at runtime, where Tailwind cannot see it. */
+.reveal-line-mask {
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

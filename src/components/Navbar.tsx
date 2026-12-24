@@ -1,94 +1,76 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { personal } from "@/data/personal";
-import logo from "@/assets/logo.png";
 import ThemeToggle from "./ThemeToggle";
-import { Menu, X } from "lucide-react";
 
-const navItems = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#work" },
-  { label: "Beyond", href: "/beyond" },
-  { label: "Contact", href: "/contact" },
+const items = [
+  { label: "Journey", to: "/#journey" },
+  { label: "Company", to: "/#company" },
+  { label: "Work", to: "/#work" },
+  { label: "Off duty", to: "/#off-duty" },
+  { label: "Contact", to: "/contact" },
 ];
 
 const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname, hash]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   return (
-    <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/40">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <img src={logo} alt="AR AI Logo" className=" w-20 dark:invert" />
-            <span className="text-sm font-semibold tracking-tight">
-              {personal.name}
-            </span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-8">
-              {navItems.map((item) =>
-                item.href.startsWith("/") && !item.href.startsWith("/#") ? (
-                  <Link
-                    key={item.label}
-                    to={item.href}
-                    className="text-[13px] text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="text-[13px] text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
-                  >
-                    {item.label}
-                  </a>
-                )
-              )}
-            </div>
-            <ThemeToggle />
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-md hover:bg-accent/10 transition-colors"
-              aria-label="Toggle menu"
+    <header className="fixed inset-x-0 top-0 z-50 bg-[var(--bar,hsl(var(--background)))] text-[var(--bar-ink,hsl(var(--foreground)))] transition-colors duration-700">
+      <div className="wrap relative z-10 flex h-16 items-center justify-between">
+        <Link to="/" className="py-1 text-[17px] font-bold tracking-tight [font-stretch:112%]">
+          {personal.name}
+        </Link>
+        <div className="flex items-center gap-1 md:gap-7">
+          <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+            {items.map((i) => (
+              <Link key={i.to} to={i.to} className="sweep py-1 text-[15px] font-medium">
+                {i.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="h-11 px-2 text-[15px] font-semibold md:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="fixed inset-0 flex flex-col justify-end gap-2 bg-background px-5 pb-10 text-foreground md:hidden"
+        >
+          {items.map((i) => (
+            <Link
+              key={i.to}
+              to={i.to}
+              onClick={() => setOpen(false)}
+              className="py-1 text-4xl font-semibold tracking-tight [font-stretch:120%]"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col items-center justify-center h-full gap-8">
-            {navItems.map((item) =>
-              item.href.startsWith("/") && !item.href.startsWith("/#") ? (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-2xl font-semibold tracking-tight text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-2xl font-semibold tracking-tight text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  {item.label}
-                </a>
-              )
-            )}
-          </div>
-        </div>
+              {i.label}
+            </Link>
+          ))}
+          <a href={personal.booking} target="_blank" rel="noopener noreferrer" className="btn mt-8 self-start">
+            Book a call
+          </a>
+        </nav>
       )}
-    </>
+    </header>
   );
 };
 

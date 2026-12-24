@@ -1,192 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Send, Mail, MapPin } from "lucide-react";
-import gsap from "gsap";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { useState, type FormEvent } from "react";
+import Page from "@/components/Page";
 import { personal } from "@/data/personal";
+import { Reveal } from "@/lib/motion";
+
+const field =
+  "mt-2 w-full rounded-[3px] border border-input bg-card px-4 py-3 text-[17px] placeholder:text-muted-foreground focus-visible:outline-offset-2";
 
 const Contact = () => {
-  const pageRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [name, setName] = useState("");
+  const [business, setBusiness] = useState("");
+  const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    if (!pageRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".ct-animate",
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }
-      );
-    }, pageRef);
-    return () => ctx.revert();
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(form.subject || "Portfolio Inquiry");
-    const body = encodeURIComponent(
-      `Hi Ashish,\n\nName: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    );
-    window.open(`mailto:${personal.email}?subject=${subject}&body=${body}`, "_self");
-    setSent(true);
+    const via = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
+    const text = `Hi Ashish, I'm ${name}${business ? ` from ${business}` : ""}.\n\n${message}`;
+    if (via === "email") {
+      window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`${personal.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
   };
 
   return (
-    <div ref={pageRef} className="min-h-screen">
-      <Navbar />
-      <main className="pt-24 pb-32">
-        <div className="max-w-4xl mx-auto px-6">
-          <Link
-            to="/"
-            className="ct-animate inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back home
-          </Link>
-
-          <div className="grid md:grid-cols-5 gap-16">
-            {/* Left info */}
-            <div className="md:col-span-2">
-              <h1 className="ct-animate text-4xl md:text-5xl font-light tracking-tighter mb-6">
-                Let's talk.
-              </h1>
-              <p className="ct-animate text-muted-foreground font-light leading-relaxed mb-10">
-                Have a project in mind? Want to automate your business with AI?
-                Drop me a message and I'll get back within 24 hours.
-              </p>
-
-              <div className="space-y-4">
-                <div className="ct-animate flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-muted-foreground" />
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-                  >
-                    {personal.email}
-                  </a>
-                </div>
-                <div className="ct-animate flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm text-muted-foreground">
-                    {personal.location}
-                  </span>
-                </div>
-              </div>
-
-              <div className="ct-animate mt-10 flex items-center gap-4">
-                {Object.entries(personal.social).map(([name, url]) => (
-                  <a
-                    key={name}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors capitalize link-underline"
-                  >
-                    {name}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Right form */}
-            <div className="md:col-span-3">
-              {sent ? (
-                <div className="ct-animate flex flex-col items-center justify-center py-20 text-center">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <Send className="h-5 w-5 text-foreground" />
-                  </div>
-                  <h3 className="text-xl font-light tracking-tight mb-2">
-                    Opening your email client...
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    If it didn't open, email me directly at{" "}
-                    <a
-                      href={`mailto:${personal.email}`}
-                      className="text-foreground link-underline"
-                    >
-                      {personal.email}
-                    </a>
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="ct-animate">
-                    <label className="text-xs text-muted-foreground mb-2 block">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, name: e.target.value }))
-                      }
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-light focus:outline-none focus:border-foreground transition-colors"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div className="ct-animate">
-                    <label className="text-xs text-muted-foreground mb-2 block">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, email: e.target.value }))
-                      }
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-light focus:outline-none focus:border-foreground transition-colors"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                  <div className="ct-animate">
-                    <label className="text-xs text-muted-foreground mb-2 block">
-                      Subject
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={form.subject}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, subject: e.target.value }))
-                      }
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-light focus:outline-none focus:border-foreground transition-colors"
-                      placeholder="Project inquiry"
-                    />
-                  </div>
-                  <div className="ct-animate">
-                    <label className="text-xs text-muted-foreground mb-2 block">
-                      Message
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={form.message}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, message: e.target.value }))
-                      }
-                      className="w-full bg-transparent border-b border-border py-3 text-sm font-light focus:outline-none focus:border-foreground transition-colors resize-none"
-                      placeholder="Tell me about your project..."
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="ct-animate px-8 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-md hover:opacity-90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
-                  >
-                    Send Message
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+    <Page>
+      <div className="grid gap-x-12 gap-y-16 md:grid-cols-12">
+        <div className="md:col-span-6">
+          <Reveal as="h1" className="display">
+            Let's talk.
+          </Reveal>
+          <p className="lede mt-8 max-w-[36ch] text-muted-foreground">
+            The quickest way is a 30-minute call. Pick a time that suits you.
+          </p>
+          <a href={personal.booking} target="_blank" rel="noopener noreferrer" className="btn mt-8">
+            Book a call
+          </a>
+          <p className="mt-12">
+            <a href={`mailto:${personal.email}`} className="sweep py-1 text-lg font-semibold">
+              {personal.email}
+            </a>
+          </p>
         </div>
-      </main>
-      <Footer />
-    </div>
+        <form onSubmit={send} className="space-y-6 md:col-span-6">
+          <h2 className="title">Or write to me</h2>
+          <label className="block font-semibold">
+            Your name
+            <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
+          </label>
+          <label className="block font-semibold">
+            Business <span className="font-normal text-muted-foreground">(optional)</span>
+            <input autoComplete="organization" value={business} onChange={(e) => setBusiness(e.target.value)} className={field} />
+          </label>
+          <label className="block font-semibold">
+            What takes up your team's time?
+            <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className={field} />
+          </label>
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" value="whatsapp" className="btn">
+              Send on WhatsApp
+            </button>
+            <button type="submit" value="email" className="btn btn-quiet">
+              Send by email
+            </button>
+          </div>
+          <p className="text-[15px] text-muted-foreground">
+            This opens WhatsApp or your email app with the message filled in, ready to send.
+          </p>
+        </form>
+      </div>
+    </Page>
   );
 };
 

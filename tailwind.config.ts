@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ['"Mona Sans Variable"', "system-ui", "sans-serif"],
       },
       letterSpacing: {
         tighter: "-0.04em",
