@@ -13,6 +13,13 @@ let active: Lenis | null = null;
 /** Scroll to a page offset, through the smooth scroller when it runs. */
 export const scrollToY = (y: number) => (active ? active.scrollTo(y, { duration: 1.4 }) : window.scrollTo(0, y));
 
+/** Hold the page still under an open menu. */
+export const lockScroll = (on: boolean) => {
+  document.documentElement.style.overflow = on ? "hidden" : "";
+  if (on) active?.stop();
+  else active?.start();
+};
+
 export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Smooth scrolling for the whole app, plus scroll position on navigation. */

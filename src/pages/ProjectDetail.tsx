@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import Devices from "@/components/Devices";
 import Page from "@/components/Page";
-import { projects } from "@/data/projects";
+import { RunPanel } from "@/components/Run";
+import { automations, projects } from "@/data/projects";
 import { Reveal } from "@/lib/motion";
 import NotFound from "./NotFound";
 
@@ -10,6 +11,7 @@ const ProjectDetail = () => {
   const index = projects.findIndex((p) => p.id === id);
   if (index < 0) return <NotFound />;
   const project = projects[index];
+  const automation = automations.find((p) => p.id === id);
   const next = projects[(index + 1) % projects.length];
 
   return (
@@ -17,14 +19,15 @@ const ProjectDetail = () => {
       <Reveal as="h1" className="display">
         {project.name}
       </Reveal>
-      <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <p className="lede max-w-[40ch] text-muted-foreground">{project.line}</p>
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn self-start md:self-auto">
-          Open the live site
-        </a>
-      </div>
-      <div style={{ background: project.ground }} className="-mx-5 mt-12 px-5 py-14 md:-mx-10 md:mt-16 md:px-[10%] md:py-24">
-        <Devices project={project} />
+      <p className="lede mt-6 max-w-[40ch] text-muted-foreground">{project.line}</p>
+      <div className="mt-12 md:mt-16">
+        {automation ? (
+          <RunPanel project={automation} />
+        ) : (
+          <div style={{ background: project.ground }} className="-mx-5 px-5 py-14 md:-mx-10 md:px-[16%] md:py-24">
+            <Devices project={project} />
+          </div>
+        )}
       </div>
 
       <div className="mt-16 grid gap-x-12 gap-y-12 md:mt-24 md:grid-cols-12">
@@ -48,10 +51,12 @@ const ProjectDetail = () => {
               </dd>
             </div>
           )}
-          <div>
-            <dt className="font-semibold">Delivered in</dt>
-            <dd className="mt-1.5 text-[17px] text-muted-foreground">{project.days} days</dd>
-          </div>
+          {project.days && (
+            <div>
+              <dt className="font-semibold">Delivered in</dt>
+              <dd className="mt-1.5 text-[17px] text-muted-foreground">{project.days} days</dd>
+            </div>
+          )}
           {[
             { title: "Scope", list: project.built },
             { title: "Built with", list: project.tech },
@@ -79,6 +84,20 @@ const ProjectDetail = () => {
           </figcaption>
         </figure>
       )}
+
+      <section className="mt-24 grid items-center gap-x-12 gap-y-10 md:mt-36 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <h2 className="title">{automation && project.shots ? "The site in front of it" : "See it live"}</h2>
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="sweep mt-5 inline-block py-1 text-lg font-semibold">
+            {new URL(project.url).hostname}
+          </a>
+        </div>
+        {automation && project.shots && (
+          <div className="md:col-span-6 md:col-start-7">
+            <Devices project={project} />
+          </div>
+        )}
+      </section>
 
       <Link to={`/projects/${next.id}`} className="mt-24 block border-t border-foreground pt-6 md:mt-36">
         <span className="text-[17px] text-muted-foreground">Next project</span>

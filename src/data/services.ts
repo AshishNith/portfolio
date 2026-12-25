@@ -6,6 +6,8 @@ export interface Service {
   features: string[];
   useCases: string[];
   deliverables: string[];
+  /** Id of a client project that shows this service at work. */
+  example?: string;
 }
 
 export const services: Service[] = [
@@ -31,6 +33,7 @@ export const services: Service[] = [
       "Lead qualification and scoring",
       "Payment reminders and follow-ups",
     ],
+    example: "sasteghar",
     deliverables: [
       "Fully configured voice AI agent",
       "CRM/system integrations",
@@ -60,6 +63,7 @@ export const services: Service[] = [
       "Product recommendations",
       "Order tracking and updates",
     ],
+    example: "anaaj-ai",
     deliverables: [
       "Deployed chat agent on chosen platforms",
       "Knowledge base setup and training",
@@ -89,6 +93,7 @@ export const services: Service[] = [
       "Data entry and reporting automation",
       "Internal communication workflows",
     ],
+    example: "hadoti-farms",
     deliverables: [
       "Automated workflow system",
       "Integration documentation",

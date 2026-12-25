@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { projects } from "@/data/projects";
+import { Link } from "react-router-dom";
+import { moreClients, projects } from "@/data/projects";
 import { reducedMotion } from "@/lib/motion";
 
 /** Lines start narrow and faint, then open to full width as they are read. */
@@ -34,6 +35,8 @@ const Quote = ({ children }: { children: string }) => {
   );
 };
 
+const name = "client-name block py-1.5 md:py-2";
+
 const Clients = () => (
   <section className="relative z-10 py-[16svh]" aria-label="What clients say">
     <div className="wrap space-y-[18svh]">
@@ -48,6 +51,22 @@ const Clients = () => (
             </figcaption>
           </figure>
         ))}
+      <div>
+        <h2 className="lede text-muted-foreground">We have also built for</h2>
+        <ul className="mt-6 flex flex-wrap items-baseline gap-x-[0.7em] text-[clamp(1.9rem,4.6vw,4.9rem)] leading-[1.02] tracking-[-0.045em]">
+          {moreClients.map((c) => (
+            <li key={c.name}>
+              {c.to ? (
+                <Link to={c.to} className={`${name} underline decoration-accent decoration-[0.06em] underline-offset-[0.12em]`}>
+                  {c.name}
+                </Link>
+              ) : (
+                <span className={name}>{c.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 );

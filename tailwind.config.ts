@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // Laptops with a tall browser bar, and small phones.
+        short: { raw: "(max-height: 739px)" },
+      },
       fontFamily: {
         sans: ['"Mona Sans Variable"', "system-ui", "sans-serif"],
       },

@@ -245,6 +245,152 @@
   transition: opacity 0.7s ease 0.35s;
 }
 
+/* The list of client names. */
+.client-name {
+  font-stretch: 112%;
+  font-weight: 540;
+}
+
+/* Header links: the section you are in stands wide. The hidden copy keeps the
+   room, so its neighbours do not shift. */
+.nav-link {
+  display: inline-grid;
+  justify-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  font-stretch: 100%;
+  transition: font-stretch 0.5s cubic-bezier(0.22, 1, 0.36, 1), font-weight 0.5s ease;
+}
+
+.nav-link > span {
+  grid-area: 1 / 1;
+}
+
+.nav-link::after {
+  content: attr(data-text);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  font-stretch: 118%;
+  font-weight: 700;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current] {
+  font-stretch: 118%;
+  font-weight: 700;
+}
+
+/* The phone menu drops down like a sheet, and its lines rise into place. */
+.menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.55s;
+}
+
+.menu[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.menu li {
+  overflow: clip;
+}
+
+.menu li > a {
+  transform: translateY(110%);
+  transition: transform 0.4s ease;
+}
+
+.menu[data-open="true"] li > a {
+  transform: none;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.2s + var(--i) * 0.06s);
+}
+
+/* An automation, step by step (components/Run.tsx). Needs --ink and --ground. */
+.run-text {
+  @apply text-[15px] leading-snug md:text-[1.3rem];
+}
+
+.run-solid {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.run-ticket {
+  mask:
+    radial-gradient(circle 9px at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+/* A step uncovers from the top, where the grains land. It never travels. */
+.run-node {
+  opacity: 0;
+  clip-path: inset(0 -20px 100% -20px);
+  transition: opacity 0.25s ease, clip-path 0.3s ease;
+}
+
+.run-node[data-on="true"] {
+  opacity: 1;
+  clip-path: inset(-20px -20px -20px -20px);
+  transition: opacity 0.4s ease, clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.run-fill {
+  clip-path: inset(0 100% 0 0);
+}
+
+.run-track {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[data-on="true"] .run-fill {
+  clip-path: inset(0 -1rem 0 0);
+  transition: clip-path 0.5s ease calc(0.2s + var(--i) * 0.18s);
+}
+
+[data-on="true"] .run-track {
+  transform: none;
+  transition: transform 0.35s ease calc(0.2s + var(--i) * 0.3s);
+}
+
+.run-count {
+  display: inline-grid;
+  overflow: clip;
+}
+
+.run-count > span {
+  grid-area: 1 / 1;
+}
+
+.run-count > :last-child {
+  transform: translateY(110%);
+}
+
+[data-on="true"] .run-count > span {
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.7s;
+}
+
+[data-on="true"] .run-count > :first-child {
+  transform: translateY(-110%);
+}
+
+[data-on="true"] .run-count > :last-child {
+  transform: none;
+}
+
+[data-on="true"] .run-bar {
+  animation: run-bar 0.9s ease-in-out calc(var(--i) * -0.17s) infinite alternate;
+}
+
+@keyframes run-bar {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
 /* Room for descenders inside the line masks. Outside @layer because SplitText
    adds this class at runtime, where Tailwind cannot see it. */
 .reveal-line-mask {
@@ -258,5 +404,9 @@
   ::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [data-on="true"] .run-bar {
+    animation: none;
   }
 }
